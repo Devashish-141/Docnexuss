@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -1306,7 +1307,7 @@ const PdfCoApiDocs = () => {
                                         API Base URL
                                     </h3>
                                     <code className="text-accent font-mono">
-                                        https://api.DocuNexus/v1
+                                        /api/v1
                                     </code>
                                 </div>
                             )}
@@ -1391,14 +1392,12 @@ const PdfCoApiDocs = () => {
                                     <p className="text-muted-foreground">
                                         Keep your API key secure and never expose it in client-side code or public repositories.
                                         Generate your API key from the{" "}
-                                        <a
-                                            href="https://app.DocuNexus/"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                        <Link
+                                            to="/dashboard"
                                             className="text-accent hover:underline"
                                         >
                                             DocuNexus Dashboard
-                                        </a>
+                                        </Link>
                                         .
                                     </p>
                                 </div>
@@ -1511,14 +1510,12 @@ const PdfCoApiDocs = () => {
                                         <p className="text-muted-foreground mb-2">
                                             Visit the interactive API Tester:
                                         </p>
-                                        <a
-                                            href="https://apidocs.DocuNexus/api-tester"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                        <Link
+                                            to="/docs"
                                             className="text-accent hover:underline font-mono"
                                         >
-                                            https://apidocs.DocuNexus/api-tester
-                                        </a>
+                                            /docs
+                                        </Link>
                                     </div>
                                 </div>
                             )}
