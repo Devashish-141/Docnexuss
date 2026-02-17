@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowRight, Lock, Mail, User } from "lucide-react";
+import { ArrowRight, Lock, Mail, User, UserCircle } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
@@ -75,6 +75,33 @@ const Auth = () => {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleGuestLogin = () => {
+    setIsLoading(true);
+
+    // Create a temporary guest session
+    const guestUser = {
+      id: `guest_${Date.now()}`,
+      email: "guest@docunexus.com",
+      name: "Guest User",
+      company: "Demo Account",
+      isGuest: true
+    };
+
+    // Generate a temporary token
+    const guestToken = `guest_token_${Date.now()}`;
+
+    // Login as guest
+    login(guestToken, guestUser);
+
+    toast({
+      title: "Welcome, Guest!",
+      description: "You're exploring DocuNexus with limited access. Sign up for full features!"
+    });
+
+    setIsLoading(false);
+    navigate("/solutions");
   };
 
   return (
@@ -212,6 +239,34 @@ const Auth = () => {
             </Card>
           </TabsContent>
         </Tabs>
+
+        {/* Guest Sign-In Option */}
+        <div className="relative">
+          <div className="absolute inset-0 flex items-center">
+            <span className="w-full border-t" />
+          </div>
+          <div className="relative flex justify-center text-xs uppercase">
+            <span className="bg-background px-2 text-muted-foreground">Or</span>
+          </div>
+        </div>
+
+        <Card className="border-dashed">
+          <CardContent className="pt-6">
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              onClick={handleGuestLogin}
+              disabled={isLoading}
+            >
+              <UserCircle className="mr-2 h-4 w-4" />
+              Continue as Guest
+            </Button>
+            <p className="text-xs text-center text-muted-foreground mt-3">
+              Explore DocuNexus without creating an account. Limited features available.
+            </p>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
