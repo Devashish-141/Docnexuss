@@ -1,0 +1,8 @@
+# Netlify redirects file for SPA routing
+# This ensures React Router works correctly on Netlify
+
+# API functions redirect
+/api/*  /.netlify/functions/:splat  200
+
+# SPA fallback - all routes go to index.html
+/*  /index.html  200
